@@ -9,7 +9,7 @@ I started out teaching digital literacy. Today I study Computer Science at **UFC
 <img src="./profile-assets/stack-0.svg" alt="Python, LangChain, LangGraph, RAG, LLMs" width="500"><br>
 <img src="./profile-assets/stack-1.svg" alt="Java, JavaScript, React, Docker, Git" width="500">
 
-### GitHub Activity · 122 contributions through Dec 28, 2026
+### GitHub Activity
 
 <img src="./profile-assets/activity.svg" alt="Contribution activity through December 28, 2026" width="100%">
 
