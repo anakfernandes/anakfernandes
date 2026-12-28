@@ -1,26 +1,46 @@
-name: Generate Datas
-
+name: Contribution snake
 on:
-  schedule: # execute every 12 hours
-    - cron: "* */12 * * *"
+  schedule:
+    - cron: '23 6 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency: contribution-snake
+
 jobs:
-  build:
-    name: Jobs to update datas
+  animate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      # Snake Animation
-      - uses: Platane/snk@master
-        id: snake-gif
+      - name: Draw contribution calendars
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: anakfernandes
-          svg_out_path: dist/github-contribution-grid-snake.svg
-
-      - uses: crazy-max/ghaction-github-pages@v2.1.3
-        with:
-          target_branch: output
-          build_dir: dist
+          outputs: |
+            dist/light.svg?color_snake=#059669&color_dots=#e2ede9,#a7f3d0,#6ee7b7,#10b981,#065f46
+            dist/dark.svg?palette=github-dark&color_snake=#6ee7b7&color_dots=#18272a,#064e3b,#087657,#10b981,#42db9d
+      - name: Publish changed images on the output branch
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cd dist
+          for file in light.svg dark.svg; do
+            test -s "$file"
+            grep -q '<svg' "$file"
+          done
+          git init -b output
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          gh auth setup-git
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code --heads origin output; then
+            git fetch --depth=1 origin output
+            git reset --mixed FETCH_HEAD
+          fi
+          git add light.svg dark.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh contribution animation"
+          git push origin HEAD:output
