@@ -1,8 +1,10 @@
 <img src="./profile-assets/banner.svg" alt="Ana Fernandes" width="100%">
 
-As an R&D fellow at **Kunumi Colab**, I’m building a chatbot about politics with the digital citizenship team at **Agents4Good**.
+I'm Ana Fernandes, a Computer Science student at **UFCG**. My journey in technology began with inclusive digital education through **Em Poder e Ação**, an initiative by the nonprofit **AJURCC**. I also mentored two cohorts of front-end development students through **Bolsa Futuro Digital** and spent three years volunteering at **IEEE Women in Engineering**, where I served in roles ranging from Webmaster to President.
 
-I started out teaching digital literacy. Today I study Computer Science at **UFCG**, where I led the IEEE Women in Engineering chapter.
+Currently, I'm an R&D Fellow at **Kunumi Colab** at UFCG, working on **Agents4Good**, where I develop AI agents for Digital Citizenship.
+
+These experiences have shaped my interest in building software that expands access to information, promotes inclusion, and creates meaningful social impact.
 
 <h3 align="center">Tech Stack</h3>
 
